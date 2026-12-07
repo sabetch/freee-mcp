@@ -32,6 +32,16 @@ successful operation
     - max_amount (必須): integer(int32) - 勤怠タグ回数上限 例: `1` (最小: 1, 最大: 999)
     - published (必須): boolean - 勤怠タグ公開ステータス 例: `true`
     - is_employee_usable (必須): boolean - 対象従業員が利用可能かどうか 例: `true`
+- employee_attendance_mins_tags (任意): array[object]
+  配列の要素:
+    - id (必須): integer(int32) - 勤怠タグID 例: `1` (最小: 1, 最大: 2147483647)
+    - company_id (必須): integer(int32) - 事業所ID 例: `1` (最小: 1, 最大: 2147483647)
+    - name (必須): string - 勤怠タグ名称 例: `勤怠タグの名称`
+    - description (必須): string - 勤怠タグ備考 例: `勤怠タグの備考`
+    - input_unit_mins (必須): integer(int32) - 勤怠タグ時間数入力単位（分） (選択肢: 1, 5, 10, 15, 30, 60) 例: `15`
+    - max_mins (必須): integer(int32) - 勤怠タグ時間数上限（分） 例: `480` (最小: 1, 最大: 5999)
+    - published (必須): boolean - 勤怠タグ公開ステータス 例: `true`
+    - is_employee_usable (必須): boolean - 対象従業員が利用可能かどうか 例: `true`
 
 ### GET /api/v1/employees/{employee_id}/attendance_tags/{date}
 
@@ -55,6 +65,10 @@ successful operation
   配列の要素:
     - attendance_tag (必須): object
     - amount (必須): integer(int32) - 勤怠タグ回数 例: `1` (最小: 0, 最大: 999)
+- employee_attendance_mins_tags (任意): array[object]
+  配列の要素:
+    - attendance_mins_tag (必須): object
+    - mins (必須): integer(int32) - 勤怠タグ時間数（分） 例: `60` (最小: 1, 最大: 5999)
 
 ### PUT /api/v1/employees/{employee_id}/attendance_tags/{date}
 
@@ -72,10 +86,14 @@ successful operation
 ### リクエストボディ
 
 - company_id (必須): integer(int32) - 事業所ID 例: `1` (最小: 1, 最大: 2147483647)
-- employee_attendance_tags (必須): array[object] - 更新対象の勤怠タグのリスト
+- employee_attendance_tags (任意): array[object] - 更新対象の勤怠タグのリスト
   配列の要素:
     - attendance_tag_id (必須): integer(int32) - 勤怠タグID 例: `1` (最小: 1, 最大: 2147483647)
     - amount (必須): integer(int32) - 勤怠タグ回数 例: `1` (最小: 0, 最大: 999)
+- employee_attendance_mins_tags (任意): array[object] - 更新対象の勤怠時間数タグのリスト
+  配列の要素:
+    - attendance_tag_id (必須): integer(int32) - 勤怠タグID 例: `1` (最小: 1, 最大: 2147483647)
+    - mins (必須): integer(int32) - 勤怠タグ時間数（分） 例: `60` (最小: 1, 最大: 5999)
 
 ### レスポンス (200)
 
@@ -85,6 +103,10 @@ successful operation
   配列の要素:
     - attendance_tag (必須): object
     - amount (必須): integer(int32) - 勤怠タグ回数 例: `1` (最小: 0, 最大: 999)
+- employee_attendance_mins_tags (任意): array[object]
+  配列の要素:
+    - attendance_mins_tag (必須): object
+    - mins (必須): integer(int32) - 勤怠タグ時間数（分） 例: `60` (最小: 1, 最大: 5999)
 
 
 

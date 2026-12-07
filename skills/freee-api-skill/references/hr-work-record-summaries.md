@@ -10,7 +10,7 @@
 
 操作: 勤怠タグ月次サマリの取得
 
-説明: 概要 指定した従業員・年月の勤怠タグサマリを更新します。 年月は給与支払い月を指定してください。
+説明: 概要 指定した従業員・年月の勤怠タグサマリの一覧を返します。 年月は給与支払い月を指定してください。
 
 ### パラメータ
 
@@ -29,6 +29,10 @@ successful operation
   配列の要素:
     - attendance_tag (必須): object
     - amount (必須): integer(int32) - 勤怠タグ回数 例: `1` (最小: 0, 最大: 99999)
+- employee_attendance_mins_tag_summaries (任意): array[object]
+  配列の要素:
+    - attendance_mins_tag (必須): object
+    - mins (必須): integer(int32) - 勤怠タグ時間数（分） 例: `60` (最小: 0, 最大: 44640)
 
 ### PUT /api/v1/employees/{employee_id}/attendance_tag_summaries/{year}/{month}
 
@@ -47,10 +51,14 @@ successful operation
 ### リクエストボディ
 
 - company_id (必須): integer(int32) - 事業所ID 例: `1` (最小: 1, 最大: 2147483647)
-- employee_attendance_tag_summaries (必須): array[object] - 更新対象の勤怠タグサマリのリスト
+- employee_attendance_tag_summaries (任意): array[object] - 更新対象の勤怠タグサマリのリスト
   配列の要素:
     - attendance_tag_id (必須): integer(int32) - 勤怠タグID 例: `1` (最小: 1, 最大: 2147483647)
     - amount (必須): integer(int32) - 勤怠タグ回数 例: `1` (最小: 0, 最大: 99999)
+- employee_attendance_mins_tag_summaries (任意): array[object] - 更新対象の時間数タグサマリのリスト
+  配列の要素:
+    - attendance_tag_id (必須): integer(int32) - 勤怠タグID 例: `1` (最小: 1, 最大: 2147483647)
+    - mins (必須): integer(int32) - 勤怠タグ時間数（分） 例: `60` (最小: 0, 最大: 44640)
 
 ### レスポンス (200)
 
@@ -60,6 +68,10 @@ successful operation
   配列の要素:
     - attendance_tag (必須): object
     - amount (必須): integer(int32) - 勤怠タグ回数 例: `1` (最小: 0, 最大: 99999)
+- employee_attendance_mins_tag_summaries (任意): array[object]
+  配列の要素:
+    - attendance_mins_tag (必須): object
+    - mins (必須): integer(int32) - 勤怠タグ時間数（分） 例: `60` (最小: 0, 最大: 44640)
 
 
 
