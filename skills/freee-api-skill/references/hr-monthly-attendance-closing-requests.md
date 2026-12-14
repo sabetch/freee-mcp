@@ -49,6 +49,7 @@ successful operation
     - company_id (必須): integer(int32) - 事業所ID 例: `1` (最小: 1, 最大: 2147483647)
     - application_number (必須): integer(int32) - 申請No 例: `1` (最小: 1, 最大: 2147483647)
     - applicant_id (必須): integer(int32) - 申請者のユーザーID 例: `1` (最小: 1, 最大: 2147483647)
+    - proxy_applicant_id (任意): integer(int32) - 代理申請者のユーザーID 例: `1` (最小: 1, 最大: 2147483647)
     - approver_ids (任意): array[integer] - 承認者のユーザーID配列<br>
 次の場合、空配列になります。
 - 指定なしの申請経路を利用した、申請ステータスが承認済み以外の申請
@@ -82,6 +83,7 @@ successful operation
   - company_id (必須): integer(int32) - 事業所ID 例: `1` (最小: 1, 最大: 2147483647)
   - application_number (必須): integer(int32) - 申請No 例: `1` (最小: 1, 最大: 2147483647)
   - applicant_id (必須): integer(int32) - 申請者のユーザーID 例: `1` (最小: 1, 最大: 2147483647)
+  - proxy_applicant_id (任意): integer(int32) - 代理申請者のユーザーID 例: `1` (最小: 1, 最大: 2147483647)
   - approver_ids (任意): array[integer] - 承認者のユーザーID配列<br>
 次の場合、空配列になります。
 - 指定なしの申請経路を利用した、申請ステータスが承認済み以外の申請
@@ -93,6 +95,8 @@ successful operation
   - approval_flow_route_id (必須): integer - 申請経路ID 例: `1` (最小: 1, 最大: 2147483647)
   - approval_flow_route_name (必須): string - 申請経路名 例: `申請経路`
   - approval_flow_logs (必須): array[object] - 承認履歴
+  - comments (必須): array[object] - 申請についたコメント（投稿順）<br>
+申請者・代理申請者・承認者・管理者が書いたコメントだけを返します。自動で付くコメントは含みません。
   - current_step_id (任意): integer(int32) - 現在承認ステップID<br>
 申請を差戻した場合、nullになります。 例: `1` (最小: 1, 最大: 2147483647)
   - current_round (必須): integer(int32) - 現在のround。差戻し等により申請がstepの最初からやり直しになるとroundの値が増えます。 例: `1` (最小: 0, 最大: 2147483647)
@@ -119,6 +123,7 @@ successful operation
   - company_id (必須): integer(int32) - 事業所ID 例: `1` (最小: 1, 最大: 2147483647)
   - application_number (必須): integer(int32) - 申請No 例: `1` (最小: 1, 最大: 2147483647)
   - applicant_id (必須): integer(int32) - 申請者のユーザーID 例: `1` (最小: 1, 最大: 2147483647)
+  - proxy_applicant_id (任意): integer(int32) - 代理申請者のユーザーID 例: `1` (最小: 1, 最大: 2147483647)
   - approver_ids (任意): array[integer] - 承認者のユーザーID配列<br>
 次の場合、空配列になります。
 - 指定なしの申請経路を利用した、申請ステータスが承認済み以外の申請
@@ -130,6 +135,8 @@ successful operation
   - approval_flow_route_id (必須): integer - 申請経路ID 例: `1` (最小: 1, 最大: 2147483647)
   - approval_flow_route_name (必須): string - 申請経路名 例: `申請経路`
   - approval_flow_logs (必須): array[object] - 承認履歴
+  - comments (必須): array[object] - 申請についたコメント（投稿順）<br>
+申請者・代理申請者・承認者・管理者が書いたコメントだけを返します。自動で付くコメントは含みません。
   - current_step_id (任意): integer(int32) - 現在承認ステップID<br>
 申請を差戻した場合、nullになります。 例: `1` (最小: 1, 最大: 2147483647)
   - current_round (必須): integer(int32) - 現在のround。差戻し等により申請がstepの最初からやり直しになるとroundの値が増えます。 例: `1` (最小: 0, 最大: 2147483647)
@@ -161,6 +168,7 @@ successful operation
   - company_id (必須): integer(int32) - 事業所ID 例: `1` (最小: 1, 最大: 2147483647)
   - application_number (必須): integer(int32) - 申請No 例: `1` (最小: 1, 最大: 2147483647)
   - applicant_id (必須): integer(int32) - 申請者のユーザーID 例: `1` (最小: 1, 最大: 2147483647)
+  - proxy_applicant_id (任意): integer(int32) - 代理申請者のユーザーID 例: `1` (最小: 1, 最大: 2147483647)
   - approver_ids (任意): array[integer] - 承認者のユーザーID配列<br>
 次の場合、空配列になります。
 - 指定なしの申請経路を利用した、申請ステータスが承認済み以外の申請
@@ -172,6 +180,8 @@ successful operation
   - approval_flow_route_id (必須): integer - 申請経路ID 例: `1` (最小: 1, 最大: 2147483647)
   - approval_flow_route_name (必須): string - 申請経路名 例: `申請経路`
   - approval_flow_logs (必須): array[object] - 承認履歴
+  - comments (必須): array[object] - 申請についたコメント（投稿順）<br>
+申請者・代理申請者・承認者・管理者が書いたコメントだけを返します。自動で付くコメントは含みません。
   - current_step_id (任意): integer(int32) - 現在承認ステップID<br>
 申請を差戻した場合、nullになります。 例: `1` (最小: 1, 最大: 2147483647)
   - current_round (必須): integer(int32) - 現在のround。差戻し等により申請がstepの最初からやり直しになるとroundの値が増えます。 例: `1` (最小: 0, 最大: 2147483647)
@@ -222,6 +232,7 @@ successful operation
   - company_id (必須): integer(int32) - 事業所ID 例: `1` (最小: 1, 最大: 2147483647)
   - application_number (必須): integer(int32) - 申請No 例: `1` (最小: 1, 最大: 2147483647)
   - applicant_id (必須): integer(int32) - 申請者のユーザーID 例: `1` (最小: 1, 最大: 2147483647)
+  - proxy_applicant_id (任意): integer(int32) - 代理申請者のユーザーID 例: `1` (最小: 1, 最大: 2147483647)
   - approver_ids (任意): array[integer] - 承認者のユーザーID配列<br>
 次の場合、空配列になります。
 - 指定なしの申請経路を利用した、申請ステータスが承認済み以外の申請
@@ -233,6 +244,8 @@ successful operation
   - approval_flow_route_id (必須): integer - 申請経路ID 例: `1` (最小: 1, 最大: 2147483647)
   - approval_flow_route_name (必須): string - 申請経路名 例: `申請経路`
   - approval_flow_logs (必須): array[object] - 承認履歴
+  - comments (必須): array[object] - 申請についたコメント（投稿順）<br>
+申請者・代理申請者・承認者・管理者が書いたコメントだけを返します。自動で付くコメントは含みません。
   - current_step_id (任意): integer(int32) - 現在承認ステップID<br>
 申請を差戻した場合、nullになります。 例: `1` (最小: 1, 最大: 2147483647)
   - current_round (必須): integer(int32) - 現在のround。差戻し等により申請がstepの最初からやり直しになるとroundの値が増えます。 例: `1` (最小: 0, 最大: 2147483647)
