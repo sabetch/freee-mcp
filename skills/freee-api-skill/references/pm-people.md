@@ -2,7 +2,7 @@
 
 ## 概要
 
-
+従業員
 
 ## エンドポイント一覧
 
@@ -39,7 +39,7 @@
     - role (任意): string - 事業所におけるロール 例: `company_admin`
     - role_display_name (任意): string - 事業所におけるロールの表示名 例: `システム管理者`
     - unit_cost (任意): object - 標準単価
-    - email (任意): string - メールアドレス 例: `test@example.com`
+    - email (任意): string - メールアドレス（工数管理を利用していない従業員は null） 例: `test@example.com`
     - payroll_employee_id (任意): integer - 人事労務側従業員ID 例: `1`
 
 
